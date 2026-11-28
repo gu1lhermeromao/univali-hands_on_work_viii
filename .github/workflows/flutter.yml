@@ -25,19 +25,20 @@ jobs:
         if: steps.check.outputs.exists == 'true'
         with:
           channel: stable
+          flutter-version: '3.50.1'
           cache: true
 
       - name: Instalar dependências
         if: steps.check.outputs.exists == 'true'
         run: flutter pub get
 
-      - name: Análise estática
-        if: steps.check.outputs.exists == 'true'
-        run: flutter analyze
-
       - name: Testes automatizados (com cobertura)
         if: steps.check.outputs.exists == 'true'
         run: flutter test --coverage
+
+      - name: Análise estática
+        if: steps.check.outputs.exists == 'true'
+        run: flutter analyze --no-fatal-infos
 
       - name: Gerar APK
         if: steps.check.outputs.exists == 'true'

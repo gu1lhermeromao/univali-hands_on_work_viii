@@ -1,3 +1,5 @@
+import 'ipv4_validator.dart';
+
 class SubnetResult {
   final String network;
   final String broadcast;
@@ -160,15 +162,10 @@ int _parseIpv4(String ip) {
   if (parts.length != 4) {
     throw const FormatException('Endereço IPv4 inválido. Use o formato X.X.X.X');
   }
-  int result = 0;
-  for (final part in parts) {
-    final value = int.tryParse(part.trim());
-    if (value == null || value < 0 || value > 255) {
-      throw const FormatException('Cada octeto IPv4 deve estar entre 0 e 255.');
-    }
-    result = (result << 8) | value;
+  if (!isValidIpv4(ip)) {
+    throw const FormatException('Cada octeto IPv4 deve estar entre 0 e 255.');
   }
-  return result >>> 0;
+  return parts.fold<int>(0, (acc, p) => (acc << 8) | int.parse(p));
 }
 
 int _parseIpv4Mask(String mask) {

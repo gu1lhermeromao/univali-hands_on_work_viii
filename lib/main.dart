@@ -391,15 +391,13 @@ class _CalculadoraPageState extends State<CalculadoraPage> {
                                   ),
                                 ),
                                 icon: const Icon(Icons.calculate_outlined, size: 20),
-                                label: const Flexible(
-                                  child: Text(
-                                    'Calcular',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                label: const Text(
+                                  'Calcular',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ),

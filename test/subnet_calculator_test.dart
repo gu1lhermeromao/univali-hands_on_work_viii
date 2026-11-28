@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:calculadora_subrede/subnet_calculator.dart';
 
 void main() {
+  regressaoValidacao();
+
   group('calculateSubnet - rede e broadcast (RF02)', () {
     test('192.168.10.37/26', () {
       final r = calculateSubnet('192.168.10.37', '/26');
@@ -60,5 +62,17 @@ void main() {
       expect(r.lastHost, '192.168.10.9');
       expect(r.usableHosts, 1);
     });
+  });
+}
+
+// Regressão: a calculadora aceitava octetos fora do formato decimal.
+void regressaoValidacao() {
+  group('calculateSubnet - validação estrita (RF01)', () {
+    for (final ip in ['0x10.0.0.1', '+10.0.0.1', '0010.0.0.1']) {
+      test('rejeita $ip', () {
+        expect(() => calculateSubnet(ip, '/24'),
+            throwsA(isA<FormatException>()));
+      });
+    }
   });
 }
