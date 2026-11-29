@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'split_card.dart';
 import 'subnet_calculator.dart';
 
 void main() => runApp(const CalculadoraApp());
@@ -455,6 +456,13 @@ class _CalculadoraPageState extends State<CalculadoraPage> {
                 if (_ipv4Result != null) ...[
                   const SizedBox(height: 18),
                   _buildIpv4ResultCard(_ipv4Result!),
+                  const SizedBox(height: 18),
+                  SplitCard(
+                    key: ValueKey(
+                      '${_ipv4Result!.network}/${_ipv4Result!.prefix}',
+                    ),
+                    cidr: '${_ipv4Result!.network}/${_ipv4Result!.prefix}',
+                  ),
                 ],
                 if (_ipv6Result != null) ...[
                   const SizedBox(height: 18),
