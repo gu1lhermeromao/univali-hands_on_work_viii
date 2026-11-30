@@ -1,0 +1,40 @@
+﻿TESTE DO BITSPLITTER NO CELULAR
+
+Iniciais: pcr
+Data: 29/11/26
+Celular e versao do Android: galaxy s25fe / android 17
+Versao do app:0.2.0
+
+Escreva OK ou FALHOU depois de "Resultado:".
+
+1) Calcule 192.168.10.37/26
+   Esperado: rede 192.168.10.0, broadcast 192.168.10.63, total 62
+   Resultado: Ok
+
+2) Calcule 300.1.1.1/24
+   Esperado: mensagem de que cada octeto deve estar entre 0 e 255
+   Resultado: Ok
+
+3) Calcule 192.168.10.0/24 e divida em 4
+   Esperado: redes .0, .64, .128 e .192, todas /26
+   Resultado: Falhou
+
+4) Calcule 192.168.10.0/30 e divida em 8
+   Esperado: mensagem de que a rede /30 nao comporta 8 sub-redes
+   Resultado: Falhou
+
+5) Calcule 2804:14d:5c80::1/56
+   Esperado: prefixo 2804:14d:5c80::/56 e 256 redes /64
+   Resultado: Ok
+
+6) Ative o modo aviao e repita o teste 1
+   Esperado: funciona sem internet
+   Resultado: Ok
+
+7) Toque em Limpar
+   Esperado: o campo e o resultado somem
+   Resultado: Ok
+
+O que falhou, travou ou ficou confuso: Teste 3: Não foi encontrada a opção para dividir a rede em 4 sub-redes.
+
+Teste 4: Não foi encontrada a opção para dividir a rede em 8 sub-redes.
