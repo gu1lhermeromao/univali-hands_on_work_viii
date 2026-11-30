@@ -1,0 +1,27 @@
+RETESTE DO BITSPLITTER NO CELULAR
+
+Quem preencheu este arquivo: assistente de IA (Claude), a pedido de
+Joao Guilherme Romao, somente com base no relato dele.
+O assistente nao executou nem presenciou este teste.
+
+Data do registro: 30/11/2026
+Registro original (mantido sem alteracoes): Test-no-celular.txt
+
+Quem fez o reteste: colega da equipe (relato de Joao Guilherme)
+Celular e versao do Android: nao informado
+Versao do app: nao informada
+
+Teste 3 (192.168.10.0/24 dividido em 4):
+Resultado: relatado como OK
+
+Teste 4 (192.168.10.0/30 dividido em 8):
+Resultado: relatado como OK (comportamento esperado: mensagem de que
+a rede /30 nao comporta 8 sub-redes)
+
+Por que falhou na primeira vez:
+Causa nao confirmada. Joao Guilherme acredita que tenha sido alguma
+falha de quem testou.
+
+O que foi feito de diferente no reteste: nao informado
+
+Evidencias (prints): nao anexadas
